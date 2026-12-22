@@ -1,0 +1,41 @@
+# The lock on GPT for the gpt-design skill (Claude Code hands design work to Codex).
+# Installed to ~/.codex/gpt-design.config.toml. Codex reads it only when it is started with
+#     codex exec --profile gpt-design
+# so your normal Codex sessions and the ChatGPT app are not changed by it.
+#
+# GPT can read and write the one job folder it is started in, and nothing else on this Mac.
+# Don't add sandbox_mode here and don't pass --sandbox: either can make Codex ignore the lock.
+
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+approval_policy = "never"
+web_search = "disabled"
+default_permissions = "design-only"
+
+# A design run needs files and pictures, nothing else. These would reach outside the folder.
+[features]
+apps = false
+plugins = false
+remote_plugin = false
+hooks = false
+browser_use = false
+browser_use_external = false
+in_app_browser = false
+computer_use = false
+
+[permissions.design-only]
+extends = ":workspace"
+
+[permissions.design-only.filesystem]
+":root" = "deny"
+":minimal" = "read"
+# /tmp holds other programs' files. Each job gets its own temp folder inside the job instead.
+":slash_tmp" = "deny"
+# Codex's own program files, so it can start and run its helpers.
+"~/.local/bin/codex" = "read"
+"~/.codex/packages" = "read"
+"~/.codex/generated_images" = "read"
+"~/.codex/skills" = "read"
+
+[permissions.design-only.network]
+enabled = false

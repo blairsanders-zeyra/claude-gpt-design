@@ -657,6 +657,7 @@ def cmd_new(args):
         fail("give the job a short name, e.g. cafe-logo")
     job = os.path.join(DESIGN_ROOT, clock(fmt="%Y-%m-%d") + "-" + slug)
     os.makedirs(os.path.join(job, "refs"), exist_ok=True)
+    os.makedirs(os.path.join(job, ".gpt"), exist_ok=True)       # the first run's log goes here
     brief = os.path.join(job, "brief.md")
     if not os.path.isfile(brief):
         with open(brief, "w") as f:
